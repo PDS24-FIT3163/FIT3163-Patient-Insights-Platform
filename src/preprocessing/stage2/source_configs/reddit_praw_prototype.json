@@ -1,5 +1,5 @@
 {
-  "_comment": "Output of data_collection/reddit_collection.py saved with df.to_csv(). That script doesn't save subreddit, flair or author yet, so subreddit is a constant here and flair is missing.",
+  "_comment": "For historical CSV exports from the former PRAW scraper. Those exports lack subreddit, flair and author columns, so the config supplies a fixed subreddit and leaves flair and author unmapped.",
   "name": "reddit_api",
   "unit": "post",
   "columns": {

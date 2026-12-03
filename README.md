@@ -7,7 +7,7 @@ Use Python 3.10 or newer with the pandas dependency in `requirements.txt`. Run f
 
 ```sh
 python -m pip install -r requirements.txt
-python "NLP pipeline/stage2/clean_reddit_data.py" \
+python src/preprocessing/clean_reddit_data.py \
   "/path/to/Reddit posts_row 8809.csv" \
   "/path/to/Reddit posts_row 9409.csv"
 ```

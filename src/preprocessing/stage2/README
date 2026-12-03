@@ -1,0 +1,38 @@
+# Stage 2 preprocessing
+
+Stage 2 turns raw post exports into a cleaned table for Stage 3. It uses a source config to map each export’s columns to a common format.
+
+## Run the synthetic sample
+
+From the repository root, install the dependencies with `python3 -m pip install -r requirements.txt`, then run:
+```bash
+python3 src/preprocessing/stage2/stage2_preprocessing.py \
+  --input src/preprocessing/stage2/sample_data/sample_raw_posts.csv \
+  --source-config src/preprocessing/stage2/source_configs/sample.json \
+  --output data/processed/stage2_sample_cleaned.csv \
+  --skip-wordpieces
+```
+
+The sample contains synthetic posts. The command writes `stage2_sample_cleaned.csv` and `stage2_sample_cleaned_report.json` under the Git-ignored `data/processed/` directory. To include word-piece counts, install `transformers` and omit `--skip-wordpieces`. The script uses the `all-mpnet-base-v2` tokenizer.
+
+## Choose a source config
+
+| Config                       | Input                                                 |
+| ---------------------------- | ----------------------------------------------------- |
+| `sample.json`                | The bundled synthetic sample                          |
+| `reddit_praw_prototype.json` | Historical CSV exports from the former PRAW scraper   |
+| `reddit_dump_ndjson.json`    | Reddit archive dumps in newline-delimited JSON format |
+
+For another source, copy the closest config and update its column mappings. Map `post_id` and at least one of `title` or `body`. The config can also set a fixed subreddit, identify the rows as posts or comments, and specify whether epoch timestamps use seconds or milliseconds. Keep research CSVs in private storage or under the Git-ignored `data/raw/` directory.
+
+## Output
+
+The cleaned table contains `post_id`, `subreddit`, `cleaned_text`, `timestamp`, and `metadata`. Stage 2 drops deleted and removed posts, AutoModerator posts, rows without an ID, short posts, and duplicates. A source config can also enable a diabetes relevance filter.
+
+
+
+The script masks usernames, email addresses, URLs, and phone numbers. Names and places written in the post text may remain. The report records how many rows were dropped at each step, the inferred diabetes type counts, and, when enabled, the share of posts above 384 word pieces. Use `expand_metadata()` to expand the JSON metadata into columns.
+
+
+
+The root README documents the separate cleaner for the two local Reddit research exports.
