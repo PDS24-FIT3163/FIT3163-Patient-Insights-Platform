@@ -216,3 +216,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local Reddit research data
+/data/raw/
+/data/processed/
+Reddit posts_row*.csv
