@@ -10,10 +10,7 @@ from tempfile import NamedTemporaryFile
 
 import pandas as pd
 
-if __package__:
-    from .stage2.stage2_preprocessing import AT_MENTION, EMAIL, MARKDOWN_LINK, REDDIT_USER, URL
-else:
-    from stage2.stage2_preprocessing import AT_MENTION, EMAIL, MARKDOWN_LINK, REDDIT_USER, URL
+from stage2_preprocessing import AT_MENTION, EMAIL, MARKDOWN_LINK, REDDIT_USER, URL
 
 
 COLUMNS = (
