@@ -221,3 +221,7 @@ __marimo__/
 /data/raw/
 /data/processed/
 Reddit posts_row*.csv
+
+# macOS metadata
+.DS_Store
+**/.DS_Store
